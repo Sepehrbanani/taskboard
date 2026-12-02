@@ -6,7 +6,6 @@ import Task2 from "./TaskBoard.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    sss
     <Task1 />
     <Task2 />
   </StrictMode>,
