@@ -1,17 +1,43 @@
+/* src/index.css */
 body {
   margin: 0;
-  font-family:
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    Oxygen,
-    Ubuntu,
-    Cantarell,
-    "Open Sans",
-    "Helvetica Neue",
-    sans-serif;
+  font-family: system-ui, sans-serif;
   background: #f4f5f7;
-  color: #000000;
+  color: #1f2937;
+}
+
+.board {
+  max-width: 480px;
+  margin: 48px auto;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.24);
+}
+
+.board__title {
+  margin: 0 0 20px;
+  font-size: 24px;
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 8px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.task:last-child {
+  border-bottom: none;
+}
+
+.task__title {
+  font-size: 16px;
 }
