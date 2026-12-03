@@ -1,8 +1,10 @@
-function TaskCard() {
+function TaskCard({ title }) {
+  // Debuging...
+  // console.log(title);
   return (
     <li className="task">
       <input type="checkbox" />
-      <span className="task__title">Kaffee kaufen</span>
+      <span className="task__title">{title}</span>
     </li>
   );
 }

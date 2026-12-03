@@ -6,9 +6,9 @@ function App() {
       <h1 className="board__title">TaskBoard</h1>
 
       <ul className="task-list">
-        <TaskCard />
-        <TaskCard />
-        <TaskCard />
+        <TaskCard title="Kaffee kaufen" />
+        <TaskCard title="Abgabe vorbereiten" />
+        <TaskCard title="Rechnung zahlen" />
       </ul>
     </main>
   );
