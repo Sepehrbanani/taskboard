@@ -41,3 +41,95 @@ body {
 .task__title {
   font-size: 16px;
 }
+.task--done .task__title {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+.task__badge {
+  margin-left: auto;
+  font-size: 12px;
+  color: #16a34a;
+  background: #dcfce7;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.board__count {
+  margin: -12px 0 20px;
+  font-size: 14px;
+  color: #6b7280;
+}
+/* فرم اضافه کردن وظیفه */
+.task-form {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0 24px;
+}
+
+/* فیلد ورودی */
+.task-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+}
+
+/* وقتی داخل Input کلیک می‌کنیم */
+.task-form input:focus {
+  border-color: #6366f1;
+}
+
+/* دکمه */
+.task-form button {
+  padding: 12px 20px;
+  background-color: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* وقتی ماوس روی دکمه می‌رود */
+.task-form button:hover {
+  background-color: #4338ca;
+}
+.task-form__button:disabled {
+  background-color: #999;
+  color: white;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.task-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  margin: 20px 0 24px;
+  align-items: center;
+}
+
+.task-form label {
+  grid-column: 1 / -1;
+}
+
+.task-form__input {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.task-form__button {
+  padding: 12px 20px;
+}
+
+.task-form__fehler {
+  grid-column: 1 / -1;
+  color: #dc2626;
+  font-size: 14px;
+  margin: 0;
+}
