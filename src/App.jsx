@@ -1,18 +1,16 @@
 // src/App.jsx
 import { useState } from "react";
 import TaskForm from "./components/TaskForm";
-import TaskHeader from "./components/TaskHeader";
 import TaskList from "./components/TaskList";
+import TaskStats from "./components/TaskStats";
 const startTasks = [
-  { id: 1, title: "Kaffee kaufen", done: false },
-  { id: 2, title: "Abgabe vorbereiten", done: true },
-  { id: 3, title: "Rechnung zahlen", done: false },
-  { id: 4, title: "Zahnarzttermin ausmachen", done: true },
+  { id: "1", title: "Kaffee kaufen", done: false },
+  { id: "2", title: "Abgabe vorbereiten", done: true },
+  { id: "3", title: "Rechnung zahlen", done: false },
 ];
 
 function App() {
   const [tasks, setTasks] = useState(startTasks);
-  const offen = tasks.filter((task) => !task.done).length;
   function handleToggle(id) {
     setTasks((vorher) =>
       vorher.map((task) =>
@@ -31,7 +29,8 @@ function App() {
   }
   return (
     <main className="board">
-      <TaskHeader offen={offen} gesamt={tasks.length} />
+      <h1 className="board__title">TaskBoard</h1>
+      <TaskStats tasks={tasks} />
       <TaskForm onAdd={handleAdd} />
       <TaskList tasks={tasks} onToggle={handleToggle} />
     </main>

@@ -133,3 +133,8 @@ body {
   font-size: 14px;
   margin: 0;
 }
+.task-list__leer {
+  padding: 24px 8px;
+  text-align: center;
+  color: #9ca3af;
+}
