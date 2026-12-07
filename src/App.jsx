@@ -1,7 +1,8 @@
 // src/App.jsx
-import TaskCard from "./components/TaskCard";
 import { useState } from "react";
 import TaskForm from "./components/TaskForm";
+import TaskHeader from "./components/TaskHeader";
+import TaskList from "./components/TaskList";
 const startTasks = [
   { id: 1, title: "Kaffee kaufen", done: false },
   { id: 2, title: "Abgabe vorbereiten", done: true },
@@ -30,21 +31,9 @@ function App() {
   }
   return (
     <main className="board">
-      <h1 className="board__title">TaskBoard</h1>
-      <p className="board__count">
-        {offen} von {tasks.length} offen
-      </p>
+      <TaskHeader offen={offen} gesamt={tasks.length} />
       <TaskForm onAdd={handleAdd} />
-      <ul className="task-list">
-        {tasks.map((task) => (
-          <TaskCard
-            key={task.id}
-            title={task.title}
-            done={task.done}
-            onToggle={() => handleToggle(task.id)}
-          />
-        ))}
-      </ul>
+      <TaskList tasks={tasks} onToggle={handleToggle} />
     </main>
   );
 }
