@@ -1,10 +1,11 @@
 import { PRIORITAETEN } from "../prioritaeten";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 function TaskForm({ onAdd }) {
   const [titel, setTitel] = useState("");
   const [priority, setPriority] = useState("normal");
   const [fehler, setFehler] = useState("");
+  const eingabe = useRef(null);
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -16,6 +17,7 @@ function TaskForm({ onAdd }) {
 
     onAdd(titel.trim(), priority);
     setTitel("");
+    eingabe.current.focus();
     setPriority("normal");
     setFehler("");
   }
@@ -24,6 +26,7 @@ function TaskForm({ onAdd }) {
     <form className="task-form" onSubmit={handleSubmit}>
       <label htmlFor="titel">Aufgabe</label>
       <input
+        ref={eingabe}
         id="titel"
         className="task-form__input"
         type="text"

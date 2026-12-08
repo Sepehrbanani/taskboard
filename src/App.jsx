@@ -1,10 +1,11 @@
 // src/App.jsx
-import { useState } from "react";
 import TaskForm from "./components/TaskForm";
 import TaskList from "./components/TaskList";
 import TaskStats from "./components/TaskStats";
 import TaskFilter from "./components/TaskFilter";
 import { rangVon } from "./prioritaeten";
+import { useState, useEffect } from "react";
+import { useGespeichert } from "./lib/useGespeichert";
 const startTasks = [
   { id: "1", title: "Kaffee kaufen", done: false, priority: "niedrig" },
   { id: "2", title: "Abgabe vorbereiten", done: true, priority: "hoch" },
@@ -12,7 +13,10 @@ const startTasks = [
 ];
 
 function App() {
-  const [tasks, setTasks] = useState(startTasks);
+  const [tasks, setTasks] = useGespeichert("taskboard", startTasks);
+  useEffect(() => {
+    localStorage.setItem("taskboard", JSON.stringify(tasks));
+  }, [tasks]);
   const [filter, setFilter] = useState("alle");
   const sichtbar = tasks
     .filter((task) => {
