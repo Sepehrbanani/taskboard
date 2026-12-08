@@ -15,6 +15,7 @@ function TaskList({ tasks, onToggle }) {
           key={task.id}
           title={task.title}
           done={task.done}
+          priority={task.priority}
           onToggle={() => onToggle(task.id)}
         />
       ))}

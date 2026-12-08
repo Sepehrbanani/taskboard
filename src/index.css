@@ -159,3 +159,29 @@ body {
   color: #ffffff;
   background: #2563eb;
 }
+.task__prio {
+  margin-left: auto;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-transform: capitalize;
+}
+.task__prio--hoch {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+.task__prio--normal {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+.task__prio--niedrig {
+  color: #4b5563;
+  background: #f3f4f6;
+}
+.task-form__select {
+  padding: 10px 8px;
+  font-size: 15px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+}
