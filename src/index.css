@@ -185,3 +185,14 @@ body {
   border-radius: 8px;
   background: #ffffff;
 }
+/* Sehr hoch - بنفش */
+.task__prio--sehrHoch {
+  color: #7e22ce;
+  background: #f3e8ff;
+}
+
+/* Sehr unnötig - سبز */
+.task__prio--sehrUnnoetig {
+  color: #166534;
+  background: #dcfce7;
+}
