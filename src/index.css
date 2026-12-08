@@ -138,3 +138,8 @@ body {
   text-align: center;
   color: #9ca3af;
 }
+.filter-aktiv {
+  background-color: #2563eb;
+  color: white;
+  font-weight: bold;
+}

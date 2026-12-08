@@ -11,6 +11,12 @@ const startTasks = [
 
 function App() {
   const [tasks, setTasks] = useState(startTasks);
+  const [filter, setFilter] = useState("alle");
+  const sichtbar = tasks.filter((task) => {
+    if (filter === "offen") return !task.done;
+    if (filter === "erledigt") return task.done;
+    return true;
+  });
   function handleToggle(id) {
     setTasks((vorher) =>
       vorher.map((task) =>
@@ -32,7 +38,28 @@ function App() {
       <h1 className="board__title">TaskBoard</h1>
       <TaskStats tasks={tasks} />
       <TaskForm onAdd={handleAdd} />
-      <TaskList tasks={tasks} onToggle={handleToggle} />
+      <button
+        type="button"
+        className={filter === "alle" ? "filter-aktiv" : ""}
+        onClick={() => setFilter("alle")}
+      >
+        Alle
+      </button>
+      <button
+        type="button"
+        className={filter === "offen" ? "filter-aktiv" : ""}
+        onClick={() => setFilter("offen")}
+      >
+        Offen
+      </button>
+      <button
+        type="button"
+        className={filter === "erledigt" ? "filter-aktiv" : ""}
+        onClick={() => setFilter("erledigt")}
+      >
+        Erledigt
+      </button>
+      <TaskList tasks={sichtbar} onToggle={handleToggle} />
     </main>
   );
 }
