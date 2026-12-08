@@ -1,7 +1,9 @@
+import { PRIORITAETEN } from "../prioritaeten";
 import { useState } from "react";
 
 function TaskForm({ onAdd }) {
   const [titel, setTitel] = useState("");
+  const [priority, setPriority] = useState("normal");
   const [fehler, setFehler] = useState("");
 
   function handleSubmit(event) {
@@ -12,8 +14,9 @@ function TaskForm({ onAdd }) {
       return;
     }
 
-    onAdd(titel.trim());
+    onAdd(titel.trim(), priority);
     setTitel("");
+    setPriority("normal");
     setFehler("");
   }
 
@@ -31,7 +34,19 @@ function TaskForm({ onAdd }) {
         }}
         placeholder="Was ist zu tun?"
       />
+      <label htmlFor="priority">Priorität</label>
 
+      <select
+        id="priority"
+        value={priority}
+        onChange={(event) => setPriority(event.target.value)}
+      >
+        {PRIORITAETEN.map((p) => (
+          <option key={p.wert} value={p.wert}>
+            {p.text}
+          </option>
+        ))}
+      </select>
       <button
         className="task-form__button"
         type="submit"
