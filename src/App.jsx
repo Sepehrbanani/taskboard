@@ -3,6 +3,7 @@ import { useState } from "react";
 import TaskForm from "./components/TaskForm";
 import TaskList from "./components/TaskList";
 import TaskStats from "./components/TaskStats";
+import TaskFilter from "./components/TaskFilter";
 const startTasks = [
   { id: "1", title: "Kaffee kaufen", done: false },
   { id: "2", title: "Abgabe vorbereiten", done: true },
@@ -38,27 +39,7 @@ function App() {
       <h1 className="board__title">TaskBoard</h1>
       <TaskStats tasks={tasks} />
       <TaskForm onAdd={handleAdd} />
-      <button
-        type="button"
-        className={filter === "alle" ? "filter-aktiv" : ""}
-        onClick={() => setFilter("alle")}
-      >
-        Alle
-      </button>
-      <button
-        type="button"
-        className={filter === "offen" ? "filter-aktiv" : ""}
-        onClick={() => setFilter("offen")}
-      >
-        Offen
-      </button>
-      <button
-        type="button"
-        className={filter === "erledigt" ? "filter-aktiv" : ""}
-        onClick={() => setFilter("erledigt")}
-      >
-        Erledigt
-      </button>
+      <TaskFilter aktiv={filter} onWechsel={setFilter} />
       <TaskList tasks={sichtbar} onToggle={handleToggle} />
     </main>
   );
