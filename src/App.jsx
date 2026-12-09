@@ -4,7 +4,7 @@ import TaskList from "./components/TaskList";
 import TaskStats from "./components/TaskStats";
 import TaskFilter from "./components/TaskFilter";
 import { rangVon } from "./prioritaeten";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useGespeichert } from "./lib/useGespeichert";
 const startTasks = [
   { id: "1", title: "Kaffee kaufen", done: false, priority: "niedrig" },
@@ -14,9 +14,6 @@ const startTasks = [
 
 function App() {
   const [tasks, setTasks] = useGespeichert("taskboard", startTasks);
-  useEffect(() => {
-    localStorage.setItem("taskboard", JSON.stringify(tasks));
-  }, [tasks]);
   const [filter, setFilter] = useState("alle");
   const sichtbar = tasks
     .filter((task) => {
@@ -43,13 +40,12 @@ function App() {
     setTasks((vorher) => [...vorher, neu]);
   }
   return (
-    <main className="board">
-      <h1 className="board__title">TaskBoard</h1>
+    <>
       <TaskStats tasks={tasks} />
       <TaskForm onAdd={handleAdd} />
       <TaskFilter aktiv={filter} onWechsel={setFilter} />
       <TaskList tasks={sichtbar} onToggle={handleToggle} />
-    </main>
+    </>
   );
 }
 

@@ -196,3 +196,28 @@ body {
   color: #166534;
   background: #dcfce7;
 }
+/* Navigation */
+.board__nav {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.board__link {
+  padding: 10px 18px;
+  background-color: #e8eefc;
+  color: #2563eb;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.board__link:hover {
+  background-color: #2563eb;
+  color: white;
+}
+.board__link.active {
+  background-color: #2563eb;
+  color: white;
+}
