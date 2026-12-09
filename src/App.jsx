@@ -10,12 +10,38 @@ import {
   taskAktualisieren,
   taskLoeschen,
 } from "./api/tasks";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 function App() {
-  const [tasks, setTasks] = useState([]);
-  const [fehler, setFehler] = useState(null);
-  const [laedt, setLaedt] = useState(true);
   const [filter, setFilter] = useState("alle");
+  const queryClient = useQueryClient();
+  const aendern = useMutation({
+    mutationFn: ({ id, felder }) => taskAktualisieren(id, felder),
+
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["tasks"] }),
+  });
+  const loeschen = useMutation({
+    mutationFn: (id) => taskLoeschen(id),
+
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["tasks"] }),
+  });
+  const anlegen = useMutation({
+    mutationFn: (task) => taskErstellen(task),
+
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["tasks"] }),
+  });
+  const {
+    data: serverTasks,
+    isPending,
+    isError,
+    error,
+  } = useQuery({
+    queryKey: ["tasks"],
+    queryFn: tasksLaden,
+  });
+  const tasks = serverTasks ?? [];
+  const fehler = isError ? error.message : null;
+  const laedt = isPending;
   const sichtbar = tasks
     .filter((task) => {
       if (filter === "offen") return !task.done;
@@ -23,50 +49,27 @@ function App() {
       return true;
     })
     .toSorted((a, b) => rangVon(b.priority) - rangVon(a.priority));
-  async function handleToggle(id) {
+  function handleToggle(id) {
     const task = tasks.find((t) => t.id === id);
 
     if (!task) return;
 
-    try {
-      const aktualisiert = await taskAktualisieren(id, {
-        done: !task.done,
-      });
-
-      setTasks((vorher) => vorher.map((t) => (t.id === id ? aktualisiert : t)));
-    } catch (problem) {
-      setFehler(problem.message);
-    }
+    aendern.mutate({
+      id,
+      felder: { done: !task.done },
+    });
   }
-  async function handleDelete(id) {
-    try {
-      await taskLoeschen(id);
-
-      setTasks((vorher) => vorher.filter((task) => task.id !== id));
-    } catch (problem) {
-      setFehler(problem.message);
-    }
+  function handleDelete(id) {
+    loeschen.mutate(id);
   }
-  async function handleAdd(titel, priority) {
-    const neu = {
+  function handleAdd(titel, priority) {
+    anlegen.mutate({
       title: titel,
       done: false,
       priority: priority,
-    };
-
-    try {
-      const gespeichert = await taskErstellen(neu);
-      setTasks((vorher) => [...vorher, gespeichert]);
-    } catch (problem) {
-      setFehler(problem.message);
-    }
+    });
   }
-  useEffect(() => {
-    tasksLaden()
-      .then((daten) => setTasks(daten))
-      .catch((problem) => setFehler(problem.message))
-      .finally(() => setLaedt(false));
-  }, []);
+
   return (
     <>
       {laedt && <p role="status">Aufgaben werden geladen...</p>}
