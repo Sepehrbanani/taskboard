@@ -1,0 +1,17 @@
+{
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Milch kaufen",
+      "done": true,
+      "priority": "normal"
+    },
+    {
+      "id": "3",
+      "title": "Rechnung zahlen",
+      "done": false,
+      "priority": "niedrig"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

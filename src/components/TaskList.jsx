@@ -1,6 +1,6 @@
 import TaskCard from "./TaskCard";
 
-function TaskList({ tasks, onToggle }) {
+function TaskList({ tasks, onToggle, onDelete }) {
   if (tasks.length === 0) {
     return (
       <p className="task-list__leer">
@@ -17,6 +17,7 @@ function TaskList({ tasks, onToggle }) {
           done={task.done}
           priority={task.priority}
           onToggle={() => onToggle(task.id)}
+          onDelete={() => onDelete(task.id)}
         />
       ))}
     </ul>

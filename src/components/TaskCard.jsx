@@ -1,4 +1,4 @@
-function TaskCard({ title, done, priority, onToggle }) {
+function TaskCard({ title, done, priority, onToggle, onDelete }) {
   // Debuging...
   // console.log(title);
   return (
@@ -6,6 +6,9 @@ function TaskCard({ title, done, priority, onToggle }) {
       <input type="checkbox" checked={done} onChange={onToggle} />
       <span className="task__title">{title}</span>
       <span className={"task__prio task__prio--" + priority}>{priority}</span>
+      <button type="button" onClick={onDelete}>
+        Löschen
+      </button>
     </li>
   );
 }
