@@ -1,27 +1,22 @@
 import { PRIORITAETEN } from "../prioritaeten";
 import { useRef, useState } from "react";
-
 function TaskForm({ onAdd }) {
   const [titel, setTitel] = useState("");
   const [priority, setPriority] = useState("normal");
   const [fehler, setFehler] = useState("");
   const eingabe = useRef(null);
-
   function handleSubmit(event) {
     event.preventDefault();
-
     if (titel.trim().length < 3) {
       setFehler("Bitte mindestens drei Zeichen eingeben.");
       return;
     }
-
     onAdd(titel.trim(), priority);
     setTitel("");
     eingabe.current.focus();
     setPriority("normal");
     setFehler("");
   }
-
   return (
     <form className="task-form" onSubmit={handleSubmit}>
       <label htmlFor="titel">Aufgabe</label>
@@ -38,7 +33,6 @@ function TaskForm({ onAdd }) {
         placeholder="Was ist zu tun?"
       />
       <label htmlFor="priority">Priorität</label>
-
       <select
         id="priority"
         value={priority}
@@ -61,5 +55,4 @@ function TaskForm({ onAdd }) {
     </form>
   );
 }
-
 export default TaskForm;

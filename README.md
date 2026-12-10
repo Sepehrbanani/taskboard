@@ -1,16 +1,65 @@
-# React + Vite
+# TaskBoard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Ein TaskBoard, das mit React und Vite entwickelt wurde. Die Anwendung ermöglicht es, Aufgaben zu erstellen, zu bearbeiten, zu löschen und zu verwalten.
 
-Currently, two official plugins are available:
+## Funktionen
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Neue Aufgaben mit Priorität erstellen
+- Aufgaben als erledigt oder offen markieren
+- Aufgabentitel bearbeiten und speichern
+- Bearbeitung mit Escape abbrechen
+- Aufgaben löschen
+- Aufgaben nach Status filtern: Alle, Offen, Erledigt
+- Aufgaben nach Titel suchen
+- Aufgaben nach Priorität sortiert anzeigen
+- Anzahl der offenen Aufgaben anzeigen
 
-## React Compiler
+## Verwendete Technologien
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- Vite
+- JavaScript
+- React Router
+- TanStack Query
+- JSON Server
+- CSS
 
-## Expanding the ESLint configuration
+## Projekt lokal starten
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 1. Abhängigkeiten installieren
+
+```bash
+npm install
+```
+
+### 2. JSON Server starten
+
+```bash
+npx json-server db.json --port 3001
+```
+
+### 3. React-Anwendung starten
+
+In einem zweiten Terminal:
+
+```bash
+npm run dev
+```
+
+Die Anwendung ist anschließend unter `http://localhost:5173` erreichbar.
+
+## Produktions-Build testen
+
+```bash
+npm run build
+npm run preview
+```
+
+Der fertige Build wird im Ordner `dist` erstellt.
+Die Vorschau ist unter http://localhost:4173/ erreichbar.
+
+## Hinweise
+
+Die Aufgaben werden über eine lokale JSON-Server-API gespeichert. Der JSON Server muss für die Nutzung der Anwendung gestartet sein.
+
+Das Projekt wurde im Rahmen der Weiterbildung bei der DBE Academy entwickelt.

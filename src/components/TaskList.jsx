@@ -1,10 +1,9 @@
 import TaskCard from "./TaskCard";
-
-function TaskList({ tasks, onToggle, onDelete }) {
+function TaskList({ tasks, onToggle, onDelete, onSave, leerText }) {
   if (tasks.length === 0) {
     return (
       <p className="task-list__leer">
-        Noch keine Aufgaben. Leg gleich eine an.
+        {leerText || "Noch keine Aufgaben. Leg gleich eine an."}
       </p>
     );
   }
@@ -18,10 +17,10 @@ function TaskList({ tasks, onToggle, onDelete }) {
           priority={task.priority}
           onToggle={() => onToggle(task.id)}
           onDelete={() => onDelete(task.id)}
+          onSave={(neuerTitel) => onSave(task.id, neuerTitel)}
         />
       ))}
     </ul>
   );
 }
-
 export default TaskList;

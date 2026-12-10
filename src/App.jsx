@@ -1,4 +1,3 @@
-// src/App.jsx
 import TaskForm from "./components/TaskForm";
 import TaskList from "./components/TaskList";
 import TaskStats from "./components/TaskStats";
@@ -14,6 +13,8 @@ import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 function App() {
   const [filter, setFilter] = useState("alle");
+  const [suche, setSuche] = useState("");
+  const [sucheOffen, setSucheOffen] = useState(false);
   const queryClient = useQueryClient();
   const aendern = useMutation({
     mutationFn: ({ id, felder }) => taskAktualisieren(id, felder),
@@ -22,12 +23,10 @@ function App() {
   });
   const loeschen = useMutation({
     mutationFn: (id) => taskLoeschen(id),
-
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["tasks"] }),
   });
   const anlegen = useMutation({
     mutationFn: (task) => taskErstellen(task),
-
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["tasks"] }),
   });
   const {
@@ -48,15 +47,20 @@ function App() {
       if (filter === "erledigt") return task.done;
       return true;
     })
+    .filter((task) => task.title.toLowerCase().includes(suche.toLowerCase()))
     .toSorted((a, b) => rangVon(b.priority) - rangVon(a.priority));
   function handleToggle(id) {
     const task = tasks.find((t) => t.id === id);
-
     if (!task) return;
-
     aendern.mutate({
       id,
       felder: { done: !task.done },
+    });
+  }
+  function handleSave(id, neuerTitel) {
+    aendern.mutate({
+      id,
+      felder: { title: neuerTitel },
     });
   }
   function handleDelete(id) {
@@ -69,7 +73,6 @@ function App() {
       priority: priority,
     });
   }
-
   return (
     <>
       {laedt && <p role="status">Aufgaben werden geladen...</p>}
@@ -82,7 +85,26 @@ function App() {
       {!laedt && !fehler && (
         <>
           <TaskForm onAdd={handleAdd} />
-          <TaskFilter aktiv={filter} onWechsel={setFilter} />
+          <TaskFilter
+            aktiv={filter}
+            onWechsel={setFilter}
+            sucheOffen={sucheOffen}
+            onSucheKlick={() => {
+              setSucheOffen(!sucheOffen);
+              setSuche("");
+            }}
+          />
+          {sucheOffen && (
+            <input
+              type="search"
+              autoFocus
+              className="task__search"
+              placeholder="Aufgaben suchen..."
+              aria-label="Aufgaben suchen"
+              value={suche}
+              onChange={(e) => setSuche(e.target.value)}
+            />
+          )}
         </>
       )}
       {!laedt && !fehler && (
@@ -90,10 +112,15 @@ function App() {
           tasks={sichtbar}
           onToggle={handleToggle}
           onDelete={handleDelete}
+          onSave={handleSave}
+          leerText={
+            suche.trim() || filter !== "alle"
+              ? "Keine passenden Aufgaben gefunden."
+              : undefined
+          }
         />
       )}
     </>
   );
 }
-
 export default App;

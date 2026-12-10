@@ -3,7 +3,7 @@ const FILTER = [
   { wert: "offen", text: "Offen" },
   { wert: "erledigt", text: "Erledigt" },
 ];
-function TaskFilter({ aktiv, onWechsel }) {
+function TaskFilter({ aktiv, onWechsel, sucheOffen, onSucheKlick }) {
   return (
     <div className="filter">
       {FILTER.map((eintrag) => (
@@ -20,6 +20,9 @@ function TaskFilter({ aktiv, onWechsel }) {
           {eintrag.text}
         </button>
       ))}
+      <button type="button" className="filter__button" onClick={onSucheKlick}>
+        {sucheOffen ? "Suche schließen" : "Suchen"}
+      </button>
     </div>
   );
 }
